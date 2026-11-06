@@ -8,8 +8,8 @@ const MIN_CURSOR_DISTANCE = 220;
 const PIZZA_GAP = 16;
 
 export default function Home() {
-  const snackRef = useRef<HTMLButtonElement>(null);
-  const pizzaRef = useRef<HTMLButtonElement>(null);
+  const snackRef = useRef(null);
+  const pizzaRef = useRef(null);
   const [message, setMessage] = useState("");
 
   useEffect(() => {
@@ -18,13 +18,13 @@ export default function Home() {
     if (!snackBtn || !pizzaBtn) return;
 
     let base = { left: 0, top: 0, width: 0, height: 0 };
-    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+    let resizeTimer;
 
     function measureBase() {
-      const currentTransform = snackBtn!.style.transform;
-      snackBtn!.style.transform = "none";
-      const rect = snackBtn!.getBoundingClientRect();
-      snackBtn!.style.transform = currentTransform;
+      const currentTransform = snackBtn.style.transform;
+      snackBtn.style.transform = "none";
+      const rect = snackBtn.getBoundingClientRect();
+      snackBtn.style.transform = currentTransform;
       base = {
         left: rect.left + window.scrollX,
         top: rect.top + window.scrollY,
@@ -33,17 +33,13 @@ export default function Home() {
       };
     }
 
-    function distanceToRect(x: number, y: number, rect: DOMRect) {
+    function distanceToRect(x, y, rect) {
       const dx = Math.max(rect.left - x, 0, x - rect.right);
       const dy = Math.max(rect.top - y, 0, y - rect.bottom);
       return Math.hypot(dx, dy);
     }
 
-    function rectsOverlap(
-      a: { left: number; top: number; width: number; height: number },
-      b: { left: number; right: number; top: number; bottom: number },
-      gap: number,
-    ) {
+    function rectsOverlap(a, b, gap) {
       return (
         a.left < b.right + gap &&
         a.left + a.width > b.left - gap &&
@@ -52,7 +48,7 @@ export default function Home() {
       );
     }
 
-    function escapeFrom(pointerX: number, pointerY: number) {
+    function escapeFrom(pointerX, pointerY) {
       const width = base.width;
       const height = base.height;
       const viewportWidth = document.documentElement.clientWidth;
@@ -66,7 +62,7 @@ export default function Home() {
       const pointerDocX = pointerX + scrollX;
       const pointerDocY = pointerY + scrollY;
 
-      const pizzaRect = pizzaBtn!.getBoundingClientRect();
+      const pizzaRect = pizzaBtn.getBoundingClientRect();
       const pizzaDocRect = {
         left: pizzaRect.left + scrollX,
         right: pizzaRect.right + scrollX,
@@ -129,35 +125,35 @@ export default function Home() {
       const translateY = targetY - base.top;
       const rotation = (Math.random() * 16 - 8).toFixed(1);
 
-      snackBtn!.classList.add("escaped");
-      snackBtn!.style.transform = `translate(${translateX}px, ${translateY}px) rotate(${rotation}deg)`;
+      snackBtn.classList.add("escaped");
+      snackBtn.style.transform = `translate(${translateX}px, ${translateY}px) rotate(${rotation}deg)`;
     }
 
     function centerEscape() {
-      const rect = snackBtn!.getBoundingClientRect();
+      const rect = snackBtn.getBoundingClientRect();
       escapeFrom(rect.left + rect.width / 2, rect.top + rect.height / 2);
     }
 
-    function handlePointerMove(event: PointerEvent) {
+    function handlePointerMove(event) {
       if (event.pointerType === "touch") return;
 
-      const rect = snackBtn!.getBoundingClientRect();
+      const rect = snackBtn.getBoundingClientRect();
       if (distanceToRect(event.clientX, event.clientY, rect) < TRIGGER_DISTANCE) {
         escapeFrom(event.clientX, event.clientY);
       }
     }
 
-    function handleSnackPointerEnter(event: PointerEvent) {
+    function handleSnackPointerEnter(event) {
       if (event.pointerType === "touch") return;
       escapeFrom(event.clientX, event.clientY);
     }
 
-    function handleSnackPointerDown(event: PointerEvent) {
+    function handleSnackPointerDown(event) {
       event.preventDefault();
       escapeFrom(event.clientX, event.clientY);
     }
 
-    function handleSnackClick(event: MouseEvent) {
+    function handleSnackClick(event) {
       event.preventDefault();
       centerEscape();
     }
@@ -168,8 +164,8 @@ export default function Home() {
     }
 
     function handleResize() {
-      snackBtn!.style.transform = "none";
-      snackBtn!.classList.remove("escaped");
+      snackBtn.style.transform = "none";
+      snackBtn.classList.remove("escaped");
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(measureBase, 150);
     }
