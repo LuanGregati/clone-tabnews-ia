@@ -15,110 +15,137 @@ body {
   place-items: center;
   padding: 24px;
   font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  color: #1d1b2f;
+  color: #14213d;
   background:
-    radial-gradient(circle at 15% 15%, rgba(255, 209, 102, 0.55) 0%, transparent 42%),
-    radial-gradient(circle at 85% 85%, rgba(239, 71, 111, 0.5) 0%, transparent 48%),
-    linear-gradient(135deg, #2b2d42 0%, #16172b 100%);
+    radial-gradient(circle at 12% 18%, rgba(46, 123, 180, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(34, 197, 94, 0.16) 0%, transparent 45%),
+    linear-gradient(160deg, #f7fafc 0%, #e8eff7 100%);
 }
 
 .card {
-  width: min(760px, 100%);
-  padding: clamp(28px, 6vw, 56px) clamp(22px, 5vw, 52px);
+  position: relative;
+  width: min(820px, 100%);
+  padding: clamp(32px, 6vw, 60px) clamp(24px, 5vw, 56px);
   text-align: center;
-  background: rgba(255, 255, 255, 0.97);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(20, 33, 61, 0.08);
   border-radius: 32px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 30px 80px rgba(20, 33, 61, 0.16);
+  animation: card-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.badge {
+  display: inline-block;
+  padding: 8px 18px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  border-radius: 999px;
 }
 
 h1 {
-  margin: 0 0 clamp(26px, 5vw, 44px);
-  font-size: clamp(1.9rem, 5.2vw, 3.4rem);
-  line-height: 1.18;
-  letter-spacing: -0.02em;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(16px, 4vw, 32px);
-}
-
-.btn {
-  border: none;
-  border-radius: 999px;
-  padding: clamp(16px, 2.5vw, 20px) clamp(32px, 5vw, 46px);
-  font-family: inherit;
-  font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+  margin: 24px 0 0;
+  font-size: clamp(1.45rem, 3.5vw, 2.25rem);
   font-weight: 700;
-  cursor: pointer;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  color: #14213d;
+  text-wrap: balance;
 }
 
-.btn-pizza {
+.counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: clamp(30px, 5vw, 44px) 0 0;
+  padding: clamp(20px, 4vw, 28px);
+  min-height: clamp(102px, 17vw, 146px);
+  background: #f1f6fb;
+  border: 1px solid #d9e6f2;
+  border-radius: 22px;
+}
+
+.counter strong {
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #2e7bb4;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter span {
+  font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+  font-weight: 600;
+  color: #4a5a75;
+}
+
+.counter-unavailable {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #4a5a75;
+}
+
+.counter-loading {
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #4a5a75;
+}
+
+.official-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(26px, 4vw, 36px);
+  padding: 16px 32px;
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg, #ff8a1f 0%, #ff3d00 100%);
-  box-shadow: 0 12px 28px rgba(255, 61, 0, 0.35);
+  text-decoration: none;
+  background: linear-gradient(135deg, #2e7bb4 0%, #1d5c8d 100%);
+  border-radius: 999px;
+  box-shadow: 0 14px 30px rgba(46, 123, 180, 0.32);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.btn-pizza:hover {
-  transform: translateY(-3px) scale(1.04);
-  box-shadow: 0 18px 34px rgba(255, 61, 0, 0.42);
+.official-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px rgba(46, 123, 180, 0.4);
 }
 
-.btn-pizza:active {
-  transform: translateY(0) scale(0.97);
-  box-shadow: 0 8px 18px rgba(255, 61, 0, 0.3);
+.official-link:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 10px 22px rgba(46, 123, 180, 0.3);
 }
 
-.btn-snack {
-  color: #fff;
-  background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
-  box-shadow: 0 12px 28px rgba(21, 128, 61, 0.35);
-  transition: box-shadow 0.18s ease;
-  will-change: transform;
+.official-link:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 4px;
 }
 
-.btn-snack:hover {
-  transform: translateY(-3px) scale(1.04);
-  box-shadow: 0 18px 34px rgba(21, 128, 61, 0.45);
-}
-
-.btn-snack:active {
-  transform: translateY(0) scale(0.97);
-  box-shadow: 0 8px 18px rgba(21, 128, 61, 0.3);
-}
-
-.btn-snack.escaped {
-  position: relative;
-  z-index: 10;
-}
-
-.message {
-  display: grid;
-  place-items: center;
-  min-height: 2.6em;
-  margin: 24px 0 0;
-  font-size: clamp(1.15rem, 2.6vw, 1.6rem);
-  font-weight: 800;
-  color: #2a9d8f;
-  opacity: 0;
-  transform: translateY(10px) scale(0.94);
-  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
-}
-
-.message.show {
-  opacity: 1;
-  transform: translateY(0) scale(1);
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn-snack,
-  .btn-pizza,
-  .message {
+  .card {
+    animation: none;
+  }
+
+  .official-link {
     transition: none;
   }
 }

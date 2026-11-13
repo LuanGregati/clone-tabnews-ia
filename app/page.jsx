@@ -1,212 +1,84 @@
-"use client";
+import { Suspense } from "react";
+import Celebration from "./celebration";
 
-import { useEffect, useRef, useState } from "react";
+const TABNEWS_URL = "https://www.tabnews.com.br";
+const CONTENTS_API_URL =
+  "https://www.tabnews.com.br/api/v1/contents?page=1&per_page=1&strategy=new";
+const CONTENT_COUNT_FORMATTER = new Intl.NumberFormat("pt-BR");
 
-const EDGE_PADDING = 16;
-const TRIGGER_DISTANCE = 110;
-const MIN_CURSOR_DISTANCE = 220;
-const PIZZA_GAP = 16;
+async function getTotalContents() {
+  try {
+    const response = await fetch(CONTENTS_API_URL, {
+      next: { revalidate: 300 },
+    });
 
-export default function Home() {
-  const snackRef = useRef(null);
-  const pizzaRef = useRef(null);
-  const [message, setMessage] = useState("");
-
-  useEffect(() => {
-    const snackBtn = snackRef.current;
-    const pizzaBtn = pizzaRef.current;
-    if (!snackBtn || !pizzaBtn) return;
-
-    let base = { left: 0, top: 0, width: 0, height: 0 };
-    let resizeTimer;
-
-    function measureBase() {
-      const currentTransform = snackBtn.style.transform;
-      snackBtn.style.transform = "none";
-      const rect = snackBtn.getBoundingClientRect();
-      snackBtn.style.transform = currentTransform;
-      base = {
-        left: rect.left + window.scrollX,
-        top: rect.top + window.scrollY,
-        width: rect.width,
-        height: rect.height,
-      };
+    if (!response.ok) {
+      throw new Error(`Falha ao consultar a API do TabNews: ${response.status}`);
     }
 
-    function distanceToRect(x, y, rect) {
-      const dx = Math.max(rect.left - x, 0, x - rect.right);
-      const dy = Math.max(rect.top - y, 0, y - rect.bottom);
-      return Math.hypot(dx, dy);
-    }
+    const totalHeader = response.headers.get("x-pagination-total-rows");
+    if (totalHeader === null) return null;
 
-    function rectsOverlap(a, b, gap) {
-      return (
-        a.left < b.right + gap &&
-        a.left + a.width > b.left - gap &&
-        a.top < b.bottom + gap &&
-        a.top + a.height > b.top - gap
-      );
-    }
+    const total = Number(totalHeader);
 
-    function escapeFrom(pointerX, pointerY) {
-      const width = base.width;
-      const height = base.height;
-      const viewportWidth = document.documentElement.clientWidth;
-      const viewportHeight = window.innerHeight;
-      const scrollX = window.scrollX;
-      const scrollY = window.scrollY;
+    return Number.isFinite(total) ? total : null;
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+}
 
-      const maxX = Math.max(EDGE_PADDING, viewportWidth - width - EDGE_PADDING);
-      const maxY = Math.max(EDGE_PADDING, viewportHeight - height - EDGE_PADDING);
+async function ContentCounter() {
+  const totalContents = await getTotalContents();
 
-      const pointerDocX = pointerX + scrollX;
-      const pointerDocY = pointerY + scrollY;
-
-      const pizzaRect = pizzaBtn.getBoundingClientRect();
-      const pizzaDocRect = {
-        left: pizzaRect.left + scrollX,
-        right: pizzaRect.right + scrollX,
-        top: pizzaRect.top + scrollY,
-        bottom: pizzaRect.bottom + scrollY,
-      };
-
-      let targetX = EDGE_PADDING;
-      let targetY = EDGE_PADDING;
-      let found = false;
-
-      for (let attempt = 0; attempt < 80; attempt++) {
-        const x = EDGE_PADDING + Math.random() * (maxX - EDGE_PADDING);
-        const y = EDGE_PADDING + Math.random() * (maxY - EDGE_PADDING);
-        const centerX = x + width / 2;
-        const centerY = y + height / 2;
-
-        if (Math.hypot(centerX - pointerDocX, centerY - pointerDocY) < MIN_CURSOR_DISTANCE) {
-          continue;
-        }
-
-        const candidate = { left: x, top: y, width, height };
-        if (rectsOverlap(candidate, pizzaDocRect, PIZZA_GAP)) {
-          continue;
-        }
-
-        targetX = x;
-        targetY = y;
-        found = true;
-        break;
-      }
-
-      if (!found) {
-        const corners = [
-          { x: EDGE_PADDING, y: EDGE_PADDING },
-          { x: maxX, y: EDGE_PADDING },
-          { x: EDGE_PADDING, y: maxY },
-          { x: maxX, y: maxY },
-        ];
-
-        let best = corners[0];
-        let bestDistance = -1;
-
-        for (const corner of corners) {
-          const distance = Math.hypot(
-            corner.x + width / 2 - pointerDocX,
-            corner.y + height / 2 - pointerDocY,
-          );
-          if (distance > bestDistance) {
-            bestDistance = distance;
-            best = corner;
-          }
-        }
-
-        targetX = best.x;
-        targetY = best.y;
-      }
-
-      const translateX = targetX - base.left;
-      const translateY = targetY - base.top;
-      const rotation = (Math.random() * 16 - 8).toFixed(1);
-
-      snackBtn.classList.add("escaped");
-      snackBtn.style.transform = `translate(${translateX}px, ${translateY}px) rotate(${rotation}deg)`;
-    }
-
-    function centerEscape() {
-      const rect = snackBtn.getBoundingClientRect();
-      escapeFrom(rect.left + rect.width / 2, rect.top + rect.height / 2);
-    }
-
-    function handlePointerMove(event) {
-      if (event.pointerType === "touch") return;
-
-      const rect = snackBtn.getBoundingClientRect();
-      if (distanceToRect(event.clientX, event.clientY, rect) < TRIGGER_DISTANCE) {
-        escapeFrom(event.clientX, event.clientY);
-      }
-    }
-
-    function handleSnackPointerEnter(event) {
-      if (event.pointerType === "touch") return;
-      escapeFrom(event.clientX, event.clientY);
-    }
-
-    function handleSnackPointerDown(event) {
-      event.preventDefault();
-      escapeFrom(event.clientX, event.clientY);
-    }
-
-    function handleSnackClick(event) {
-      event.preventDefault();
-      centerEscape();
-    }
-
-    function handlePizzaClick() {
-      setMessage("");
-      requestAnimationFrame(() => setMessage("Sabia que você ia querer pizza 😄🎉"));
-    }
-
-    function handleResize() {
-      snackBtn.style.transform = "none";
-      snackBtn.classList.remove("escaped");
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(measureBase, 150);
-    }
-
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    snackBtn.addEventListener("pointerenter", handleSnackPointerEnter);
-    snackBtn.addEventListener("pointerdown", handleSnackPointerDown);
-    snackBtn.addEventListener("click", handleSnackClick);
-    pizzaBtn.addEventListener("click", handlePizzaClick);
-    window.addEventListener("resize", handleResize);
-
-    measureBase();
-    document.fonts.ready.then(measureBase);
-
-    return () => {
-      window.removeEventListener("pointermove", handlePointerMove);
-      snackBtn.removeEventListener("pointerenter", handleSnackPointerEnter);
-      snackBtn.removeEventListener("pointerdown", handleSnackPointerDown);
-      snackBtn.removeEventListener("click", handleSnackClick);
-      pizzaBtn.removeEventListener("click", handlePizzaClick);
-      window.removeEventListener("resize", handleResize);
-      clearTimeout(resizeTimer);
-    };
-  }, []);
+  if (totalContents === null) {
+    return (
+      <p className="counter counter-unavailable">
+        Não foi possível carregar o total de conteúdos agora.
+      </p>
+    );
+  }
 
   return (
-    <main className="card">
-      <h1>🤔 Vamos pedir lanche ou pizza hoje?</h1>
+    <p className="counter">
+      <strong>{CONTENT_COUNT_FORMATTER.format(totalContents)}</strong>
+      <span>conteúdos publicados no TabNews</span>
+    </p>
+  );
+}
 
-      <div className="actions">
-        <button type="button" className="btn btn-snack" ref={snackRef}>
-          🍔 Lanche
-        </button>
-        <button type="button" className="btn btn-pizza" ref={pizzaRef}>
-          🍕 Pizza
-        </button>
-      </div>
+export default function Home() {
+  return (
+    <>
+      <Celebration />
 
-      <p className={`message${message ? " show" : ""}`} role="status" aria-live="polite">
-        {message}
-      </p>
-    </main>
+      <main className="card">
+        <span className="badge">🚧 Em construção</span>
+
+        <h1>
+          Estamos neste exato momento reconstruindo o TabNews, um lugar na
+          internet para quem trabalha com tecnologia e precisa consumir
+          conteúdos com valor concreto.
+        </h1>
+
+        <Suspense
+          fallback={
+            <p className="counter counter-loading">Carregando total de conteúdos...</p>
+          }
+        >
+          <ContentCounter />
+        </Suspense>
+
+        <a
+          className="official-link"
+          href={TABNEWS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Visitar o site oficial
+          <span aria-hidden="true">↗</span>
+        </a>
+      </main>
+    </>
   );
 }
