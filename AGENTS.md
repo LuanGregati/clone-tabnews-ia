@@ -10,16 +10,21 @@
 - **Next.js** com **App Router**
 - **React**
 - **JavaScript / JSX**
+- **ESLint** (flat config) com `eslint-config-next`
+- **Prettier** para formatação de código
 
 Consulte o `package.json` para as versões exatas das dependências.
 
 ## Scripts
 
-| Comando         | Descrição                                        |
-| --------------- | ------------------------------------------------ |
-| `npm run dev`   | Inicia o servidor Next.js em modo desenvolvimento |
-| `npm run build` | Gera a build de produção                          |
-| `npm run start` | Sobe a build de produção                          |
+| Comando                | Descrição                                         |
+| ---------------------- | ------------------------------------------------- |
+| `npm run dev`          | Inicia o servidor Next.js em modo desenvolvimento |
+| `npm run build`        | Gera a build de produção                          |
+| `npm run start`        | Sobe a build de produção                          |
+| `npm run lint`         | Executa o ESLint em todo o projeto                |
+| `npm run format`       | Formata todos os arquivos com Prettier            |
+| `npm run format:check` | Verifica a formatação sem alterar arquivos        |
 
 ## Diretrizes para agentes
 

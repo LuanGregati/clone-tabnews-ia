@@ -13,7 +13,9 @@ async function getTotalContents() {
     });
 
     if (!response.ok) {
-      throw new Error(`Falha ao consultar a API do TabNews: ${response.status}`);
+      throw new Error(
+        `Falha ao consultar a API do TabNews: ${response.status}`,
+      );
     }
 
     const totalHeader = response.headers.get("x-pagination-total-rows");
@@ -63,7 +65,9 @@ export default function Home() {
 
         <Suspense
           fallback={
-            <p className="counter counter-loading">Carregando total de conteúdos...</p>
+            <p className="counter counter-loading">
+              Carregando total de conteúdos...
+            </p>
           }
         >
           <ContentCounter />

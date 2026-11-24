@@ -32,7 +32,9 @@ export default function Celebration() {
     }
 
     if (window.requestIdleCallback) {
-      idleCallbackId = window.requestIdleCallback(loadConfetti, { timeout: 2000 });
+      idleCallbackId = window.requestIdleCallback(loadConfetti, {
+        timeout: 2000,
+      });
     } else {
       timeoutId = window.setTimeout(loadConfetti, 1000);
     }
