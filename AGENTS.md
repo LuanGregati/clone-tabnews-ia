@@ -12,6 +12,7 @@
 - **JavaScript / JSX**
 - **ESLint** (flat config) com `eslint-config-next`
 - **Prettier** para formatação de código
+- **Husky** e **lint-staged** para verificar arquivos preparados antes do commit
 
 Consulte o `package.json` para as versões exatas das dependências.
 
@@ -25,6 +26,7 @@ Consulte o `package.json` para as versões exatas das dependências.
 | `npm run lint`         | Executa o ESLint em todo o projeto                |
 | `npm run format`       | Formata todos os arquivos com Prettier            |
 | `npm run format:check` | Verifica a formatação sem alterar arquivos        |
+| `npm run prepare`      | Instala os hooks do Husky                         |
 
 ## Diretrizes para agentes
 
