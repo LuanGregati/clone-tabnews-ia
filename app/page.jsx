@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { notFound } from "next/navigation";
 import Celebration from "./celebration";
 
 const TABNEWS_URL = "https://www.tabnews.com.br";
@@ -51,8 +50,6 @@ async function ContentCounter() {
 }
 
 export default function Home() {
-  notFound();
-
   return (
     <>
       <Celebration />
