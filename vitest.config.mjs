@@ -1,0 +1,9 @@
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    globalSetup: "./tests/global-setup.mjs",
+    testTimeout: 30000,
+    hookTimeout: 60000,
+  },
+});

@@ -12,6 +12,7 @@
 - **JavaScript / JSX**
 - **ESLint** (flat config) com `eslint-config-next`
 - **Prettier** para formatação de código
+- **Vitest** para testes da aplicação
 - **Husky** e **lint-staged** para verificar arquivos preparados antes do commit
 
 Consulte o `package.json` para as versões exatas das dependências.
@@ -23,6 +24,7 @@ Consulte o `package.json` para as versões exatas das dependências.
 | `npm run dev`          | Inicia o servidor Next.js em modo desenvolvimento |
 | `npm run build`        | Gera a build de produção                          |
 | `npm run start`        | Sobe a build de produção                          |
+| `npm test`             | Gera a build e testa a aplicação em produção      |
 | `npm run lint`         | Executa o ESLint em todo o projeto                |
 | `npm run format`       | Formata todos os arquivos com Prettier            |
 | `npm run format:check` | Verifica a formatação sem alterar arquivos        |
