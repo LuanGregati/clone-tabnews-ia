@@ -61,5 +61,8 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Subir PostgreSQL
+        run: npm run docker:up
+
       - name: Executar testes
         run: npm test
