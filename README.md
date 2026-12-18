@@ -2,11 +2,31 @@
 
 Implementação do https://tabnews.com.br para o https://curso.dev utilizando agentes de IA
 
+## Banco de dados local
+
+O PostgreSQL 19.0 roda em Docker via `infra/docker-compose.yml`, com as
+credenciais definidas em `.env.development`:
+
+```bash
+npm run docker:up    # sobe o Postgres em background
+npm run docker:down  # para e remove o container
+```
+
+A aplicação acessa o banco em `localhost:5432` usando `POSTGRES_USER`,
+`POSTGRES_PASSWORD` e `POSTGRES_DB` do `.env.development`. O container não usa
+volume persistente: os dados são descartados quando o container é removido.
+
 ## Testes
 
-Execute `npm test` para gerar a build de produção e verificar a página inicial e
-uma rota inexistente. O servidor de teste é iniciado em uma porta disponível e
-encerrado ao final da execução.
+Com o banco local rodando (`npm run docker:up`), execute `npm test` para gerar a
+build de produção e verificar a página inicial, uma rota inexistente e a rota
+`/api/v1/status`. Os testes E2E acessam o servidor e o banco de verdade. O
+servidor de teste é iniciado em uma porta disponível e encerrado ao final da
+execução.
+
+A rota `GET /api/v1/status` retorna a data/hora atual (`updated_at`) e os dados
+do banco em `dependencies.database`: `version`, `max_connections` e
+`opened_connections`.
 
 ## Pré-commit
 

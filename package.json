@@ -10,10 +10,13 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "docker:up": "docker compose -f infra/docker-compose.yml --env-file .env.development up -d --wait",
+    "docker:down": "docker compose -f infra/docker-compose.yml --env-file .env.development down"
   },
   "dependencies": {
     "next": "16.2.12",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-confetti": "^6.4.0",
     "react-dom": "^19.3.1"
@@ -26,6 +29,7 @@
     "!(*.js|*.jsx|*.mjs|*.cjs)": "prettier --write --ignore-unknown"
   },
   "devDependencies": {
+    "@vitest/eslint-plugin": "^1.6.28",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
     "eslint-config-prettier": "^10.1.8",

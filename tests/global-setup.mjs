@@ -1,5 +1,8 @@
 import { createServer } from "node:http";
+import { loadEnvFile } from "node:process";
 import next from "next";
+
+loadEnvFile(new URL("../.env.development", import.meta.url));
 
 export default async function setup(project) {
   const hostname = "127.0.0.1";
