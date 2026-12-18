@@ -11,14 +11,6 @@ function createDatabaseClient() {
   });
 }
 
-test("GET /api/v1/status responde com sucesso", async () => {
-  const response = await fetch(`${inject("baseUrl")}/api/v1/status`, {
-    signal: AbortSignal.timeout(25000),
-  });
-
-  await response.body?.cancel();
-});
-
 test("GET /api/v1/status retorna data/hora e status do banco de dados", async () => {
   const beforeRequest = Date.now();
   const response = await fetch(`${inject("baseUrl")}/api/v1/status`, {
