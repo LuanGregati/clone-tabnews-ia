@@ -16,6 +16,11 @@ A aplicação acessa o banco em `localhost:5432` usando `POSTGRES_USER`,
 `POSTGRES_PASSWORD` e `POSTGRES_DB` do `.env.development`. O container não usa
 volume persistente: os dados são descartados quando o container é removido.
 
+Quando `DATABASE_URL` estiver definida (por exemplo, no preview da Vercel), ela
+tem prioridade sobre as credenciais separadas. Nesse caso o SSL é habilitado por
+padrão; use `sslmode=disable` ou `DATABASE_SSL=false` para desabilitar, e
+`POSTGRES_SSL=true` para habilitar SSL com as credenciais separadas.
+
 ## Testes
 
 Com o banco local rodando (`npm run docker:up`), execute `npm test` para gerar a
