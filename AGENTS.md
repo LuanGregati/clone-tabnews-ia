@@ -44,4 +44,8 @@ Consulte o `package.json` para as versões exatas das dependências.
 - Use o **App Router** do Next.js em `app/`.
 - Siga a estrutura, nomenclatura e estilo já presentes no código.
 - Preserve o idioma **pt-BR** na interface e nos textos.
+- Siga o **GitHub Flow**: sempre parta de uma `main` atualizada
+  (`git pull origin main`), crie uma branch para a alteração, abra um Pull Request
+  e, após o merge, apague a branch local e a remota
+  (`git branch -d <branch>` e `git push origin --delete <branch>`).
 - Atualize este arquivo quando a arquitetura ou a stack mudarem significativamente.
